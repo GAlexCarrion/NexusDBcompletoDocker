@@ -1,0 +1,82 @@
+<app-navbar></app-navbar>
+
+<div class="min-h-screen bg-slate-950 text-slate-200 p-6 md:p-12 relative overflow-hidden">
+  
+  <div class="absolute top-0 left-1/4 w-96 h-96 bg-nexus-primary/5 blur-[120px] pointer-events-none"></div>
+
+  <div class="max-w-7xl mx-auto relative">
+    
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+      <div>
+        <h1 class="text-4xl font-black tracking-tighter uppercase italic text-white">
+          Explorador de <span class="text-nexus-accent">Activos</span>
+        </h1>
+        <p class="font-mono text-[10px] text-slate-500 uppercase tracking-[0.4em] mt-2">
+          Registro total de la base de datos de conocimientos
+        </p>
+      </div>
+
+      <div class="relative w-full md:w-96">
+        <div class="absolute inset-y-0 left-4 flex items-center pointer-events-none">
+          <span class="text-nexus-accent font-mono text-sm">></span>
+        </div>
+        <input 
+          type="text" 
+          placeholder="FILTRAR POR TÍTULO O AUTOR..." 
+          [(ngModel)]="terminoBusqueda"
+          (input)="filtrarLibros()"
+          class="w-full bg-slate-900/50 border border-slate-800 rounded-xl py-4 pl-10 pr-4 text-xs font-mono tracking-widest text-nexus-accent placeholder:text-slate-700 outline-none focus:border-nexus-accent/50 focus:ring-1 focus:ring-nexus-accent/20 transition-all"
+        />
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+      @for (libro of librosFiltrados(); track libro.id) {
+        <div class="group relative bg-slate-900/40 border border-slate-800 rounded-2xl overflow-hidden hover:border-nexus-primary/50 transition-all duration-500 shadow-xl">
+          
+          <div class="relative aspect-[3/4] overflow-hidden bg-slate-800">
+            <img 
+              [src]="libro.portada || 'https://via.placeholder.com/400x600?text=Nexus+Asset'" 
+              class="w-full h-full object-cover grayscale-[0.5] group-hover:grayscale-0 group-hover:scale-110 transition-all duration-700" 
+              [alt]="libro.titulo" 
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent opacity-80"></div>
+            
+            <div class="absolute top-4 right-4 bg-slate-950/80 backdrop-blur-md border border-white/10 px-2 py-1 rounded text-[9px] font-mono text-nexus-accent tracking-tighter">
+              VOL: {{ libro.paginas }} PAGS
+            </div>
+          </div>
+
+          <div class="p-6">
+            <div class="mb-4">
+              <h3 class="text-white font-black text-lg leading-tight uppercase tracking-tight group-hover:text-nexus-primary transition-colors">
+                {{ libro.titulo }}
+              </h3>
+              <p class="text-nexus-accent text-[10px] font-mono uppercase tracking-widest mt-1 italic">
+                Cod: {{ libro.autor }}
+              </p>
+            </div>
+
+            <button 
+              [routerLink]="['/detalle-libro', libro.id]"
+              class="w-full bg-slate-800/50 hover:bg-nexus-primary py-3 rounded-lg text-[10px] font-black uppercase tracking-[0.2em] text-slate-300 hover:text-white border border-slate-700 hover:border-nexus-primary transition-all flex items-center justify-center gap-2 group/btn"
+            >
+              Acceder Data
+              <span class="group-hover/btn:translate-x-1 transition-transform">→</span>
+            </button>
+          </div>
+
+          <div class="h-1 w-0 bg-nexus-primary group-hover:w-full transition-all duration-500"></div>
+        </div>
+      } @empty {
+        <div class="col-span-full py-20 border-2 border-dashed border-slate-800 rounded-3xl flex flex-col items-center justify-center text-center">
+          <div class="text-5xl mb-4">📂</div>
+          <h3 class="text-slate-400 font-mono text-sm uppercase tracking-[0.3em]">Cero coincidencias encontradas</h3>
+          <p class="text-slate-600 text-xs mt-2 italic">Ajuste los parámetros del filtro o refresque el núcleo.</p>
+        </div>
+      }
+    </div>
+  </div>
+</div>
+
+<app-footer></app-footer>

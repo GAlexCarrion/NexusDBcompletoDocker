@@ -1,0 +1,47 @@
+services:
+  # Servicio 1: Base de Datos Nexus
+  db:
+    image: postgres:15-alpine
+    container_name: nexus_db
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: nexus_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: root
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  # Servicio 2: Backend Nexus (Spring Boot)
+  app:
+    build: ./NexusBack
+    container_name: nexus_app
+    ports:
+      - "8080:8080"
+    depends_on:
+      - db
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/nexus_db
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: root
+
+  # Servicio 3: Frontend Nexus (Angular)
+  frontend:
+    build: ./NexusFront
+    container_name: nexus_frontend
+    ports:
+      - "4200:80"
+    depends_on:
+      - app
+
+  # Servicio 4: Dashboard Nexus (React)
+  dashboard:
+    build: ./NexusStats
+    container_name: nexus_stats
+    ports:
+      - "5173:80"
+    depends_on:
+      - app
+
+volumes:
+  postgres_data:

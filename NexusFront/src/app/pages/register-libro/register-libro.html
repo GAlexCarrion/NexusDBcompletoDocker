@@ -1,0 +1,82 @@
+<app-navbar></app-navbar>
+
+<div class="min-h-screen bg-slate-950 flex items-center justify-center p-6 relative overflow-hidden">
+  <div class="absolute top-0 left-1/4 w-96 h-96 bg-nexus-primary/10 blur-[120px] pointer-events-none"></div>
+  <div class="absolute bottom-0 right-1/4 w-96 h-96 bg-nexus-accent/5 blur-[120px] pointer-events-none"></div>
+
+  <div class="bg-slate-900/40 backdrop-blur-2xl p-8 md:p-12 rounded-[2.5rem] border border-slate-800 w-full max-w-2xl shadow-2xl relative z-10">
+    
+    <div class="mb-10 border-l-4 border-nexus-primary pl-6">
+      <h2 class="text-3xl font-black text-white uppercase italic tracking-tighter">Indexar <span class="text-nexus-primary">Nuevo Recurso</span></h2>
+      <p class="font-mono text-[10px] text-slate-500 uppercase tracking-[0.3em] mt-2">Carga de activos al catálogo digital de NexusDB</p>
+    </div>
+
+    <form [formGroup]="libroForm" (ngSubmit)="onSubmit()" class="space-y-6">
+
+      <div class="group">
+        <label class="block text-[10px] font-mono uppercase tracking-[0.2em] text-slate-500 mb-2 group-focus-within:text-nexus-primary transition-colors italic">Codename_Título</label>
+        <input type="text" formControlName="titulo" placeholder="Ej: Clean Code"
+          class="w-full bg-slate-950 border border-slate-800 rounded-2xl px-5 py-3 text-white placeholder:text-slate-700 focus:border-nexus-primary/50 focus:ring-1 focus:ring-nexus-primary/20 outline-none transition-all font-medium">
+      </div>
+
+      <div class="group">
+        <label class="block text-[10px] font-mono uppercase tracking-[0.2em] text-slate-500 mb-2 group-focus-within:text-nexus-primary transition-colors italic">Autor_Principal</label>
+        <input type="text" formControlName="autor" placeholder="Ej: Robert C. Martin"
+          class="w-full bg-slate-950 border border-slate-800 rounded-2xl px-5 py-3 text-white placeholder:text-slate-700 focus:border-nexus-primary/50 focus:ring-1 focus:ring-nexus-primary/20 outline-none transition-all font-medium">
+      </div>
+
+      <div class="group">
+        <label class="block text-[10px] font-mono uppercase tracking-[0.2em] text-slate-500 mb-2 group-focus-within:text-nexus-primary transition-colors italic">Data_Metadata (Resumen)</label>
+        <textarea formControlName="descripcion" rows="3" placeholder="Breve descripción técnica o literaria..."
+          class="w-full bg-slate-950 border border-slate-800 rounded-2xl px-5 py-3 text-white placeholder:text-slate-700 focus:border-nexus-primary/50 focus:ring-1 focus:ring-nexus-primary/20 outline-none transition-all resize-none font-light leading-relaxed"></textarea>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="group">
+          <label class="block text-[10px] font-mono uppercase tracking-[0.2em] text-slate-500 mb-2 italic">Source_Portada (URL)</label>
+          <input type="text" formControlName="portada" placeholder="https://image-server.com/..."
+            class="w-full bg-slate-950 border border-slate-800 rounded-2xl px-5 py-3 text-white text-xs outline-none focus:border-nexus-primary/50 transition-all font-mono">
+        </div>
+        <div class="group">
+          <label class="block text-[10px] font-mono uppercase tracking-[0.2em] text-slate-500 mb-2 italic">Source_Asset (PDF)</label>
+          <input type="text" formControlName="archivoPdf" placeholder="https://storage.com/file.pdf"
+            class="w-full bg-slate-950 border border-slate-800 rounded-2xl px-5 py-3 text-white text-xs outline-none focus:border-nexus-primary/50 transition-all font-mono">
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-6">
+        <div class="group">
+          <label class="block text-[10px] font-mono uppercase tracking-[0.2em] text-slate-500 mb-2 italic">Pages_Count</label>
+          <input type="number" formControlName="paginas"
+            class="w-full bg-slate-950 border border-slate-800 rounded-2xl px-5 py-3 text-white outline-none focus:border-nexus-primary/50 transition-all font-bold">
+        </div>
+        <div class="group">
+          <label class="block text-[10px] font-mono uppercase tracking-[0.2em] text-slate-500 mb-2 italic">Stock_Available</label>
+          <input type="number" formControlName="stock"
+            class="w-full bg-slate-950 border border-slate-800 rounded-2xl px-5 py-3 text-white outline-none focus:border-nexus-primary/50 transition-all font-bold text-nexus-accent">
+        </div>
+      </div>
+
+      <div class="pt-6">
+        <button type="submit" [disabled]="libroForm.invalid"
+          class="w-full group relative overflow-hidden bg-nexus-primary disabled:bg-slate-800 text-white font-black uppercase italic tracking-widest py-4 rounded-2xl transition-all shadow-xl shadow-nexus-primary/20 hover:shadow-nexus-primary/40 active:scale-[0.98]">
+          <span class="relative z-10 flex items-center justify-center gap-2">
+            @if (libroForm.valid) { <span class="text-lg">⚡</span> }
+            Publicar_en_Nexo
+          </span>
+          <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover:animate-[shimmer_1.5s_infinite]"></div>
+        </button>
+      </div>
+
+      @if (mensaje) {
+      <div
+        [ngClass]="mensaje.includes('éxito') ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20' : 'bg-rose-500/10 text-rose-400 border-rose-500/20'"
+        class="mt-6 p-4 rounded-2xl border text-[11px] font-mono uppercase tracking-widest text-center animate-in fade-in slide-in-from-top-4 duration-300">
+        {{ mensaje }}
+      </div>
+      }
+    </form>
+  </div>
+</div>
+
+<app-footer></app-footer>

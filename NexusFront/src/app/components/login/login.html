@@ -1,0 +1,94 @@
+<app-navbar></app-navbar>
+
+<div class="relative min-h-screen flex items-center justify-center p-6 bg-slate-950 overflow-hidden">
+
+    <div aria-hidden="true" class="absolute inset-0 opacity-20">
+        <div class="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-indigo-600/20 rounded-full blur-[120px]"></div>
+        <div class="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-cyan-500/10 rounded-full blur-[120px]"></div>
+        <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] opacity-10"></div>
+    </div>
+
+    <div class="relative w-full max-w-md bg-slate-900/80 backdrop-blur-xl rounded-2xl border border-slate-800 p-10 shadow-[0_20px_50px_rgba(0,0,0,0.5)]">
+        
+        <div class="text-center mb-10">
+            <div class="mx-auto mb-6 inline-flex h-20 w-20 items-center justify-center rounded-xl bg-slate-950 border border-slate-800 shadow-inner group">
+                <div class="h-12 w-12 bg-nexus-primary rounded-lg flex items-center justify-center shadow-[0_0_15px_rgba(79,70,229,0.4)] group-hover:scale-110 transition-transform">
+                    <span class="text-white font-black text-2xl">N</span>
+                </div>
+            </div>
+
+            <h2 class="text-3xl font-black tracking-tighter text-white uppercase">Acceso al <span class="text-nexus-accent">Nodo</span></h2>
+            <p class="mt-2 text-slate-500 font-mono text-[10px] uppercase tracking-[0.2em]">NexusDB Protocol v2.0</p>
+        </div>
+
+        <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="space-y-6">
+            <div>
+                <label class="block text-[10px] font-black text-slate-500 uppercase tracking-widest mb-2 ml-1">Identificador (Email)</label>
+                <div class="relative group">
+                    <span class="absolute inset-y-0 left-0 flex items-center pl-4 text-slate-600 group-focus-within:text-nexus-accent transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                        </svg>
+                    </span>
+
+                    <input type="email" formControlName="email" placeholder="user@nexusdb.com"
+                        class="w-full rounded-xl border border-slate-800 bg-slate-950/50 px-4 py-4 pl-12 text-white placeholder:text-slate-700 outline-none transition-all focus:border-nexus-primary focus:ring-1 focus:ring-nexus-primary/50 font-mono text-sm" />
+                </div>
+            </div>
+
+            <div>
+                <div class="flex justify-between items-center mb-2 ml-1">
+                    <label class="text-[10px] font-black text-slate-500 uppercase tracking-widest">Contraseña de Red</label>
+                </div>
+                <div class="relative group">
+                    <span class="absolute inset-y-0 left-0 flex items-center pl-4 text-slate-600 group-focus-within:text-nexus-accent transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                        </svg>
+                    </span>
+
+                    <input type="password" formControlName="password" placeholder="••••••••"
+                        class="w-full rounded-xl border border-slate-800 bg-slate-950/50 px-4 py-4 pl-12 text-white placeholder:text-slate-700 outline-none transition-all focus:border-nexus-primary focus:ring-1 focus:ring-nexus-primary/50 font-mono text-sm" />
+                </div>
+            </div>
+
+            <button type="submit" [disabled]="loginForm.invalid || cargando()"
+                class="relative w-full overflow-hidden rounded-xl bg-nexus-primary px-4 py-4 font-black text-white uppercase tracking-widest text-xs shadow-lg shadow-indigo-500/20 transition-all hover:bg-indigo-600 active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed group">
+                
+                <div class="relative z-10 flex items-center justify-center">
+                    @if (cargando()) {
+                        <svg class="h-4 w-4 mr-3 animate-spin border-t-2 border-white rounded-full" viewBox="0 0 24 24"></svg>
+                        Autenticando...
+                    } @else {
+                        Iniciar Sesión
+                        <span class="ml-2 group-hover:translate-x-1 transition-transform">→</span>
+                    }
+                </div>
+                <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000"></div>
+            </button>
+
+            <div class="pt-4 text-center">
+                <p class="text-xs text-slate-500 font-medium">
+                    ¿Sin acceso al sistema? 
+                    <a routerLink="/registro" class="text-nexus-accent hover:text-cyan-300 font-bold no-underline transition-colors ml-1 uppercase tracking-tighter">
+                        Crear Cuenta Nueva
+                    </a>
+                </p>
+            </div>
+
+            @if (mensaje()) {
+            <div [ngClass]="mensaje().includes('Bienvenido') 
+                ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30' 
+                : 'bg-rose-500/10 text-rose-400 border-rose-500/30'"
+                class="rounded-xl border p-4 text-center text-[11px] font-bold uppercase tracking-widest animate-pulse">
+                <span class="mr-2">[{{ mensaje().includes('Bienvenido') ? 'SUCCESS' : 'ERROR' }}]</span>
+                {{ mensaje() }}
+            </div>
+            }
+        </form>
+    </div>
+
+    <div class="absolute bottom-8 text-center w-full">
+        <p class="text-slate-700 text-[10px] font-mono uppercase tracking-[0.4em]">Secure Auth Terminal // ITSQMET Dev Environment</p>
+    </div>
+</div>

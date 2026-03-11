@@ -1,0 +1,86 @@
+<app-navbar></app-navbar>
+
+<div class="min-h-screen flex items-center justify-center p-6 bg-slate-950 overflow-hidden">
+    
+    <div aria-hidden="true" class="absolute inset-0 opacity-10">
+        <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-indigo-600/20 rounded-full blur-[120px]"></div>
+        <div class="absolute bottom-0 left-0 w-[500px] h-[500px] bg-cyan-500/10 rounded-full blur-[120px]"></div>
+    </div>
+
+    <div class="relative w-full max-w-2xl bg-slate-900/80 backdrop-blur-xl rounded-2xl border border-slate-800 p-8 shadow-2xl">
+        <div class="text-center mb-8">
+            <h2 class="text-3xl font-black tracking-tighter text-white uppercase italic">
+                Registro de <span class="text-nexus-primary">Nuevo Operador</span>
+            </h2>
+            <p class="text-[10px] font-mono text-slate-500 uppercase tracking-[0.3em] mt-2">Protocolo de Inserción de Datos v2.4</p>
+        </div>
+
+        <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="space-y-6">
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <label class="block text-[10px] font-black text-slate-500 uppercase tracking-widest mb-2 ml-1">Email Institucional</label>
+                    <input type="email" formControlName="email" placeholder="user@nexus.com"
+                        class="w-full rounded-xl border border-slate-800 bg-slate-950/50 px-4 py-3 text-white placeholder:text-slate-700 outline-none transition-all focus:border-nexus-primary focus:ring-1 focus:ring-nexus-primary/30 font-mono text-sm">
+                </div>
+
+                <div>
+                    <label class="block text-[10px] font-black text-slate-500 uppercase tracking-widest mb-2 ml-1">Password de Red</label>
+                    <input type="password" formControlName="password" placeholder="••••••••"
+                        class="w-full rounded-xl border border-slate-800 bg-slate-950/50 px-4 py-3 text-white placeholder:text-slate-700 outline-none transition-all focus:border-nexus-primary focus:ring-1 focus:ring-nexus-primary/30 font-mono text-sm">
+                </div>
+            </div>
+
+            <hr class="border-slate-800 my-2">
+
+            <div>
+                <label class="block text-[10px] font-black text-slate-500 uppercase tracking-widest mb-2 ml-1">Nombre Completo del Operador</label>
+                <input type="text" formControlName="nombreCompleto" placeholder="Ej: Gilmar Carrión"
+                    class="w-full rounded-xl border border-slate-800 bg-slate-950/50 px-4 py-3 text-white placeholder:text-slate-700 outline-none transition-all focus:border-nexus-primary focus:ring-1 focus:ring-nexus-primary/30 font-mono text-sm">
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <label class="block text-[10px] font-black text-slate-500 uppercase tracking-widest mb-2 ml-1">Ocupación / Sector</label>
+                    <input type="text" formControlName="ocupacion" placeholder="Software Dev / Estudiante"
+                        class="w-full rounded-xl border border-slate-800 bg-slate-950/50 px-4 py-3 text-white placeholder:text-slate-700 outline-none transition-all focus:border-nexus-primary focus:ring-1 focus:ring-nexus-primary/30 font-mono text-sm">
+                </div>
+
+                <div>
+                    <label class="block text-[10px] font-black text-slate-500 uppercase tracking-widest mb-2 ml-1">Edad Nodal</label>
+                    <input type="number" formControlName="edad"
+                        class="w-full rounded-xl border border-slate-800 bg-slate-950/50 px-4 py-3 text-white placeholder:text-slate-700 outline-none transition-all focus:border-nexus-primary focus:ring-1 focus:ring-nexus-primary/30 font-mono text-sm">
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-[10px] font-black text-slate-500 uppercase tracking-widest mb-2 ml-1">Áreas de Especialización (Intereses)</label>
+                <textarea formControlName="intereses" rows="2"
+                    placeholder="Bases de Datos, IA, Backend..."
+                    class="w-full rounded-xl border border-slate-800 bg-slate-950/50 px-4 py-3 text-white placeholder:text-slate-700 outline-none transition-all focus:border-nexus-primary focus:ring-1 focus:ring-nexus-primary/30 font-mono text-sm resize-none"></textarea>
+            </div>
+
+            <button type="submit" [disabled]="registerForm.invalid || cargando()"
+                class="w-full rounded-xl bg-nexus-primary px-4 py-4 font-black text-white uppercase tracking-widest text-xs shadow-lg shadow-indigo-500/10 transition-all hover:bg-indigo-600 disabled:opacity-50 disabled:cursor-not-allowed group">
+                <span class="flex items-center justify-center">
+                    {{ cargando() ? 'Sincronizando...' : 'Finalizar Registro de Operador' }}
+                    <span class="ml-2 group-hover:translate-x-1 transition-transform">→</span>
+                </span>
+            </button>
+
+            <p class="text-center text-[11px] text-slate-500 font-bold uppercase tracking-tighter">
+                ¿Operador ya registrado? 
+                <a routerLink="/login" class="text-nexus-accent hover:text-cyan-300 ml-1">Acceder al Sistema</a>
+            </p>
+
+            @if (mensaje()) {
+            <div [ngClass]="mensaje().includes('éxito') 
+                ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30' 
+                : 'bg-rose-500/10 text-rose-400 border-rose-500/30'"
+                class="p-4 rounded-xl border text-[10px] font-mono font-bold uppercase tracking-widest animate-pulse text-center">
+                [{{ mensaje().includes('éxito') ? 'INFO' : 'FATAL_ERROR' }}] {{ mensaje() }}
+            </div>
+            }
+        </form>
+    </div>
+</div>

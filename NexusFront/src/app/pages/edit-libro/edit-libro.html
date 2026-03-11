@@ -1,0 +1,100 @@
+<app-navbar></app-navbar>
+
+<div class="min-h-screen bg-slate-950 flex items-center justify-center p-6 relative overflow-hidden">
+  
+  <div class="absolute top-0 left-0 w-full h-full opacity-10 pointer-events-none">
+    <div class="absolute top-10 left-10 w-64 h-64 bg-nexus-primary blur-[120px]"></div>
+    <div class="absolute bottom-10 right-10 w-64 h-64 bg-nexus-accent blur-[120px]"></div>
+  </div>
+
+  <div class="bg-slate-900/50 backdrop-blur-xl p-8 rounded-3xl border border-slate-800 w-full max-w-3xl shadow-2xl relative z-10">
+    
+    <div class="flex items-center justify-between mb-10 border-b border-slate-800 pb-6">
+      <div>
+        <h2 class="text-3xl font-black text-white uppercase tracking-tighter italic">
+          Editar <span class="text-nexus-primary">Activo</span>
+        </h2>
+        <p class="font-mono text-[10px] text-slate-500 uppercase tracking-widest mt-1">
+          Identificador de Registro: #{{libroId}}
+        </p>
+      </div>
+      <div class="h-12 w-12 bg-slate-800 rounded-xl flex items-center justify-center text-nexus-accent border border-slate-700">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+        </svg>
+      </div>
+    </div>
+
+    <form [formGroup]="libroForm" (ngSubmit)="onSubmit()" class="space-y-6">
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="space-y-2">
+          <label class="text-[10px] font-black text-slate-500 uppercase tracking-[0.2em] ml-1">Título del Recurso</label>
+          <input type="text" formControlName="titulo"
+            class="w-full bg-slate-950/50 border border-slate-800 rounded-xl px-4 py-3 text-sm text-white font-mono focus:border-nexus-primary outline-none transition-all placeholder:text-slate-700"
+            placeholder="Ej. Clean Code">
+        </div>
+        <div class="space-y-2">
+          <label class="text-[10px] font-black text-slate-500 uppercase tracking-[0.2em] ml-1">Autor / Origen</label>
+          <input type="text" formControlName="autor"
+            class="w-full bg-slate-950/50 border border-slate-800 rounded-xl px-4 py-3 text-sm text-white font-mono focus:border-nexus-primary outline-none transition-all"
+            placeholder="Nombre del Autor">
+        </div>
+      </div>
+
+      <div class="space-y-2">
+        <label class="text-[10px] font-black text-slate-500 uppercase tracking-[0.2em] ml-1">Metadata de Descripción</label>
+        <textarea formControlName="descripcion" rows="4"
+          class="w-full bg-slate-950/50 border border-slate-800 rounded-xl px-4 py-3 text-sm text-white font-mono focus:border-nexus-primary outline-none transition-all resize-none"
+          placeholder="Resumen técnico del contenido..."></textarea>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="space-y-2">
+          <label class="text-[10px] font-black text-slate-500 uppercase tracking-[0.2em] ml-1">URL Portada (Img)</label>
+          <input type="text" formControlName="portada"
+            class="w-full bg-slate-950/50 border border-slate-800 rounded-xl px-4 py-3 text-xs text-nexus-accent font-mono focus:border-nexus-primary outline-none transition-all">
+        </div>
+        <div class="space-y-2">
+          <label class="text-[10px] font-black text-slate-500 uppercase tracking-[0.2em] ml-1">Enlace de Repositorio (PDF)</label>
+          <input type="text" formControlName="archivoPdf"
+            class="w-full bg-slate-950/50 border border-slate-800 rounded-xl px-4 py-3 text-xs text-nexus-accent font-mono focus:border-nexus-primary outline-none transition-all">
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+        <div class="space-y-2 md:col-span-2">
+          <label class="text-[10px] font-black text-slate-500 uppercase tracking-[0.2em] ml-1">Total Páginas</label>
+          <input type="number" formControlName="paginas"
+            class="w-full bg-slate-950/50 border border-slate-800 rounded-xl px-4 py-3 text-sm text-white font-mono focus:border-nexus-primary outline-none transition-all">
+        </div>
+        <div class="space-y-2 md:col-span-2">
+          <label class="text-[10px] font-black text-slate-500 uppercase tracking-[0.2em] ml-1">Stock Disponible</label>
+          <input type="number" formControlName="stock"
+            class="w-full bg-slate-950/50 border border-slate-800 rounded-xl px-4 py-3 text-sm text-white font-mono focus:border-nexus-primary outline-none transition-all">
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col md:flex-row gap-4">
+        <button type="button" routerLink="/catalogo"
+          class="flex-1 bg-slate-800 hover:bg-slate-700 text-slate-400 font-black text-[10px] uppercase tracking-[0.3em] py-4 rounded-xl transition-all border border-slate-700">
+          Abortar Cambios
+        </button>
+        <button type="submit" [disabled]="libroForm.invalid"
+          class="flex-[2] bg-nexus-primary hover:bg-indigo-600 disabled:bg-slate-800 disabled:text-slate-600 text-white font-black text-[10px] uppercase tracking-[0.3em] py-4 rounded-xl shadow-lg shadow-indigo-500/10 transition-all group">
+          Sincronizar Datos <span class="inline-block ml-2 group-hover:translate-x-1 transition-transform">>></span>
+        </button>
+      </div>
+
+      @if (mensaje) {
+      <div
+        [ngClass]="mensaje.includes('éxito') ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20' : 'bg-rose-500/10 text-rose-400 border-rose-500/20'"
+        class="mt-6 p-4 rounded-xl border font-mono text-[10px] uppercase tracking-widest text-center animate-pulse">
+        [SYSTEM_LOG]: {{ mensaje }}
+      </div>
+      }
+    </form>
+  </div>
+</div>
+
+<app-footer></app-footer>

@@ -1,0 +1,132 @@
+<app-navbar></app-navbar>
+
+<div class="min-h-screen bg-slate-950 text-slate-200 p-6 md:p-12 relative overflow-hidden">
+  
+  <div class="absolute top-0 right-0 w-[600px] h-[600px] bg-nexus-primary/5 blur-[150px] pointer-events-none"></div>
+
+  <div class="max-w-6xl mx-auto relative">
+    @if (libro(); as libro) {
+      
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        
+        <div class="lg:col-span-5 xl:col-span-4 space-y-6">
+          <div class="relative group">
+            <div class="relative aspect-[3/4] rounded-2xl overflow-hidden border border-slate-800 bg-slate-900 shadow-2xl transition-transform duration-500 group-hover:scale-[1.02]">
+              <img [src]="libro.portada || 'https://via.placeholder.com/600x800?text=NEXUS+ASSET'" 
+                   class="w-full h-full object-cover" [alt]="libro.titulo" />
+              
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-white/5"></div>
+              
+              <div class="absolute inset-0 opacity-0 group-hover:opacity-100 bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover:translate-x-full transition-all duration-1000"></div>
+            </div>
+
+            <div class="absolute -bottom-4 left-1/2 -translate-x-1/2 flex gap-3 w-max">
+              <span class="bg-nexus-primary px-4 py-2 rounded-lg text-[10px] font-black uppercase tracking-widest shadow-lg border border-white/10">
+                📚 LITERATURA
+              </span>
+              <span class="bg-slate-900 px-4 py-2 rounded-lg text-[10px] font-black uppercase tracking-widest shadow-lg border border-slate-800 text-nexus-accent">
+                ⭐ 4.8 SCORE
+              </span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-4 pt-8">
+            <div class="bg-slate-900/40 border border-slate-800 p-3 rounded-xl text-center">
+              <p class="text-[9px] text-slate-500 font-mono uppercase">Páginas</p>
+              <p class="text-white font-bold">{{ libro.paginas }}</p>
+            </div>
+            <div class="bg-slate-900/40 border border-slate-800 p-3 rounded-xl text-center">
+              <p class="text-[9px] text-slate-500 font-mono uppercase">Vistas</p>
+              <p class="text-white font-bold">{{ libro.vistasTotales || 0 }}</p>
+            </div>
+            <div class="bg-slate-900/40 border border-slate-800 p-3 rounded-xl text-center">
+              <p class="text-[9px] text-slate-500 font-mono uppercase">Unidades</p>
+              <p class="text-white font-bold">{{ libro.stock }}</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 xl:col-span-8 space-y-8">
+          
+          <div class="space-y-2">
+            <h1 class="text-4xl md:text-5xl font-black text-white uppercase tracking-tighter italic leading-none">
+              {{ libro.titulo }}
+            </h1>
+            <div class="flex items-center gap-3">
+              <div class="h-px w-12 bg-nexus-accent"></div>
+              <p class="text-nexus-accent font-mono text-sm uppercase tracking-[0.2em]">
+                Autor: <span class="text-white">{{ libro.autor }}</span>
+              </p>
+            </div>
+          </div>
+
+          <div class="bg-slate-900/40 border border-slate-800 p-8 rounded-2xl relative">
+            <div class="absolute top-4 right-4 text-[10px] font-mono text-slate-700">MOD_DESC_01</div>
+            <h3 class="text-[11px] font-black text-slate-500 uppercase tracking-[0.3em] mb-4 flex items-center gap-2">
+              <span class="w-2 h-2 bg-nexus-primary rounded-full animate-pulse"></span>
+              Resumen del Archivo
+            </h3>
+            <p class="text-slate-400 leading-relaxed font-light italic">
+              "{{ libro.descripcion }}"
+            </p>
+          </div>
+
+          <div class="flex items-center gap-4">
+            <div [ngClass]="{
+              'bg-emerald-500/10 text-emerald-400 border-emerald-500/20': libro.stock > 5,
+              'bg-amber-500/10 text-amber-400 border-amber-500/20': libro.stock > 0 && libro.stock <= 5,
+              'bg-rose-500/10 text-rose-400 border-rose-500/20': libro.stock === 0
+            }" class="flex-1 flex items-center justify-between p-4 rounded-xl border font-mono text-[11px] uppercase tracking-widest">
+              
+              <div class="flex items-center gap-3">
+                @if (libro.stock === 0) {
+                  <span class="w-2 h-2 bg-rose-500 rounded-full"></span>
+                  <span>Estado: Fuera de Servicio</span>
+                } @else if (libro.stock <= 5) {
+                  <span class="w-2 h-2 bg-amber-500 rounded-full animate-ping"></span>
+                  <span>Estado: Stock Crítico ({{ libro.stock }} Unid.)</span>
+                } @else {
+                  <span class="w-2 h-2 bg-emerald-500 rounded-full"></span>
+                  <span>Estado: Operativo ({{ libro.stock }} Libres)</span>
+                }
+              </div>
+            </div>
+          </div>
+
+          <button 
+            (click)="solicitarPrestamo()"
+            [disabled]="libro.stock === 0 || cargando()"
+            class="w-full group relative overflow-hidden bg-nexus-primary disabled:bg-slate-800 py-5 rounded-xl font-black text-white uppercase tracking-[0.4em] text-xs transition-all hover:bg-indigo-600 disabled:cursor-not-allowed shadow-2xl shadow-indigo-500/20"
+          >
+            <div class="relative z-10 flex items-center justify-center gap-4">
+              @if (cargando()) {
+                <div class="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>
+                <span>Sincronizando...</span>
+              } @else if (libro.stock === 0) {
+                <span>❌ Archivo No Disponible</span>
+              } @else {
+                <span>📖 Iniciar Protocolo de Préstamo</span>
+              }
+            </div>
+            <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700"></div>
+          </button>
+
+          @if (mensaje()) {
+            <div [ngClass]="mensaje()?.includes('Error') || mensaje()?.includes('⚠') ? 'text-rose-400' : 'text-emerald-400'"
+                 class="font-mono text-[10px] uppercase tracking-widest text-center animate-bounce">
+              >> [SYSTEM_LOG]: {{ mensaje() }}
+            </div>
+          }
+        </div>
+      </div>
+
+    } @else {
+      <div class="flex flex-col items-center justify-center py-40 space-y-6">
+        <div class="w-16 h-16 border-4 border-slate-800 border-t-nexus-accent rounded-full animate-spin"></div>
+        <p class="font-mono text-[10px] text-slate-500 uppercase tracking-[0.5em] animate-pulse">Recuperando Data de Nodo...</p>
+      </div>
+    }
+  </div>
+</div>
+
+<app-footer></app-footer>
